@@ -40,28 +40,11 @@ The system manages a network of **50 cinemas** across **5 Mexican states**. Each
 | **Linked queue (FIFO)** | `ColaDulceria`, `NodoCola` | Snack bar orders, served in arrival order |
 | **Array-based stack (LIFO)** | `PilaHistorial` | History of looked-up movies (capacity 50) |
 | **Static array** | `Pelicula.horarios`, `GestionCines.cines` | Showtimes per movie (max 10) and the catalog of 50 cinemas |
-| **Adjacency matrix (weighted graph)** | `GestionCines` | Distances in km between the municipalities of each state |
 | **Floyd-Warshall** | `GestionCines.cineMasCercano()` | Shortest paths between every pair of cinemas |
 | **QuickSort** | `ListaPeliculas`, `CarteleraGeneral` | Sorts movies by title and the listings by title or date |
 | **Binary search** | `ListaPeliculas.busquedaBinaria()` | Finds a movie by title (case-insensitive) |
 | **Linear search** | `GestionCines.buscarCine()`, `PantallaCliente` | Finds a cinema by state and municipality; filters movies by rating or genre |
 
-### Time Complexity
-
-| Operation | Complexity |
-|---|---|
-| Add movie (append to list) | O(n) |
-| Remove movie by title | O(n) |
-| Search movie by title (sort + binary search) | O(n log n) |
-| Filter movies by rating or genre | O(n) |
-| Enqueue / dequeue combo | O(1) |
-| Push / pop history | O(1) |
-| Display history (pop all, then push back) | O(k), where *k* is the history size |
-| Showtime overlap check | O(n · h), where *n* is the number of movies and *h* the showtimes per movie |
-| Sort listings (QuickSort) | O(m log m) on average, where *m* is the total number of showtimes |
-| Floyd-Warshall (per state) | O(V³), where V = 10 municipalities |
-
----
 
 ## Object-Oriented Design
 
@@ -83,24 +66,8 @@ Proyecto          → entry point (main); applies the Nimbus look and feel and o
 
 ---
 
-## User Interface
 
-The UI is written in code with Swing. It uses a dark theme, and each screen has a side menu that switches between panels through a `CardLayout`.
-
-### Navigation Flow
-
-```
-PantallaSeleccioncine  (choose state and municipality)
-        │
-        ├── Administrator ──> PantallaLogin ──(valid credentials)──> PantallaAdmin
-        │                         └──(3 failed attempts)──> back to selection
-        │
-        └── Customer ───────> PantallaCliente
-```
-
-Logging out from either view returns the user to cinema selection.
-
-### Screens
+## Screens
 
 | Class | Description |
 |---|---|
@@ -114,7 +81,9 @@ The `.form` files are IntelliJ GUI Designer descriptors. The actual layouts are 
 
 ---
 
-## Catalogs
+## Codes and Keys
+
+### Keys
 
 | Rating | Code |
 |---|---|
@@ -128,9 +97,7 @@ The `.form` files are IntelliJ GUI Designer descriptors. The actual layouts are 
 |---|---|
 | Familiar, Dúo, Personal | `1` – `3` |
 
----
-
-## States and Municipalities
+### States and Municipalities
 
 | Key | State | Municipalities |
 |---|---|---|
@@ -179,26 +146,35 @@ Gestion_cartelera/
 │   └── Manual usuario.pdf          # User manual
 ├── releases/
 │   └── Proyecto-1.0-SNAPSHOT.jar   # Compiled build
-├── src/main/java/
-│   ├── com/mycompany/proyecto/
-│   │   ├── Proyecto.java           # Entry point (main)
-│   │   ├── GestionCines.java       # Cinema network, graphs, Floyd-Warshall
-│   │   ├── Cine.java               # Per-cinema logic, overlap check, persistence
-│   │   ├── Pelicula.java
-│   │   ├── Horario.java
-│   │   ├── ListaPeliculas.java     # Linked list, QuickSort, binary search
-│   │   ├── NodoPelicula.java
-│   │   ├── ColaDulceria.java       # Linked queue
-│   │   ├── NodoCola.java
-│   │   ├── PilaHistorial.java      # Array-based stack
-│   │   └── CarteleraGeneral.java   # QuickSort by title or date
-│   └── ui/
-│       ├── PantallaSeleccioncine.java       # Cinema selection
-│       ├── PantallaLogin.java / .form       # Administrator login
-│       ├── PantallaAdmin.java / .form       # Administrator panel
-│       ├── PantallaCliente.java / .form     # Customer panel
-│       └── Ventanaprincipal.java / .form    # Shared theme and components
+├── src/
+│   ├── main/java/
+|   |   ├── com/mycompany/proyecto/
+│   |   │   ├── Proyecto.java           # Entry point (main)
+│   |   │   ├── GestionCines.java       # Cinema network, graphs, Floyd-Warshall
+│   |   │   ├── Cine.java               # Per-cinema logic, overlap check, persistence
+│   |   │   ├── Pelicula.java
+│   |   │   ├── Horario.java
+│   |   │   ├── ListaPeliculas.java     # Linked list, QuickSort, binary search
+│   |   │   ├── NodoPelicula.java
+│   |   │   ├── ColaDulceria.java       # Linked queue
+│   |   │   ├── NodoCola.java
+│   |   │   ├── PilaHistorial.java      # Array-based stack
+│   |   │   └── CarteleraGeneral.java   # QuickSort by title or date
+│   |   └── ui/
+│   |     ├── PantallaSeleccioncine.java       # Cinema selection
+│   |     ├── PantallaLogin.java / .form       # Administrator login
+│   |     ├── PantallaAdmin.java / .form       # Administrator panel
+│   |     ├── PantallaCliente.java / .form     # Customer panel
+│   |     └── Ventanaprincipal.java / .form    # Shared theme and components
+|   └── test/java/com/mycompany/proyecto/
+│     ├── BusquedaBinariaTest.java
+│     ├── EmpalmeTest.java
+│     ├── FuncionTest.java
+│     ├── PeliculaTest.java
+│     └── QuickSortTest.java
+├── .gitignore
 ├── LICENSE
+├── README.md
 └── pom.xml
 ```
 
@@ -215,10 +191,4 @@ Gestion_cartelera/
 - **Course:** Data Structures
 - **Program:** Information Systems and Technology Engineering
 - **University:** UNIVA (Universidad del Valle de Atemajac)
-- **Author:** Angel Gaytán
-
-See the [technical manual](docs/Manual%20tecnico.pdf) and the [user manual](docs/Manual%20usuario.pdf) for more details.
-
-## License
-
-This project is distributed under the terms in the [LICENSE](LICENSE) file.
+- **Authors:** Angel Gaytán, Fernanda Bracho
